@@ -1,0 +1,8 @@
+aiohttp
+pycryptodome
+protobuf>=7.35
+protobuf-decoder
+google-play-scraper
+httpx
+requests
+urllib3
