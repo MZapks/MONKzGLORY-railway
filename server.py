@@ -128,7 +128,7 @@ class Bot:
 bot = Bot()
 
 LOGIN = b"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>MONKz</title><body style="margin:0;background:#06020d;color:#e9e1ff;font:16px system-ui;display:flex;min-height:100vh;align-items:center;justify-content:center">
+<title>MONKz GLORY</title><meta name="theme-color" content="#06020d"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><body style="margin:0;background:#06020d;color:#e9e1ff;font:16px system-ui;display:flex;min-height:100vh;align-items:center;justify-content:center">
 <form onsubmit="location.href='/?t='+encodeURIComponent(k.value);return false" style="width:min(320px,86vw);text-align:center">
 <img src=/logo.png style="width:96px;border-radius:20px;box-shadow:0 0 40px #a855f7aa"><h3 style="letter-spacing:4px">MONKz GLORY</h3>
 <input id=k type=password placeholder="access token" autofocus style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #6d28d9;background:#12081f;color:#fff">
@@ -159,6 +159,14 @@ class H(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path in ("/font.ttf", "/font-bold.ttf"):
             return self._file(u.path[1:], "font/ttf")
+        if u.path in ("/favicon.ico", "/favicon.png", "/icon-192.png", "/icon-512.png"):
+            return self._file(u.path[1:], "image/x-icon" if u.path.endswith(".ico") else "image/png")
+        if u.path == "/manifest.webmanifest":
+            return self._send(200, "application/manifest+json", json.dumps({
+                "name": "MONKz GLORY", "short_name": "MONKz", "start_url": "/",
+                "display": "standalone", "background_color": "#06020d", "theme_color": "#06020d",
+                "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                          {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}).encode())
         if u.path == "/logo.png":
             return self._file("logo.png", "image/png")
         if u.path == "/health":
